@@ -6686,11 +6686,20 @@ or pandas.DataFrame
             y = Y
         coords = stack([X, Y], axis=-1)
 
+        has_nan = np.any(np.isnan(C))
+        if has_nan:
+            C = np.ma.masked_invalid(C)
+
         collection = mcoll.PolyQuadMesh(
             coords, array=C, cmap=cmap, norm=norm, colorizer=colorizer,
             alpha=alpha, **kwargs)
         collection._check_exclusionary_keywords(colorizer, vmin=vmin, vmax=vmax)
         collection._scale_norm(norm, vmin, vmax)
+
+        if has_nan:
+            cmap_copy = collection.cmap.copy()
+            cmap_copy.set_bad(color=(0, 0, 0, 0))
+            collection.cmap = cmap_copy
 
         coords = coords.reshape(-1, 2)  # flatten the grid structure; keep x, y
         self._update_pcolor_lims(collection, coords)

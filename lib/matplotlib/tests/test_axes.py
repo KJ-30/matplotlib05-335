@@ -1652,6 +1652,19 @@ def test_pcolorargs():
         assert len(record) == 2
 
 
+def test_pcolor_nan_values():
+    fig, ax = plt.subplots()
+    data = np.array([[1, 2, 3], [4, np.nan, 6], [7, 8, 9]])
+    mesh = ax.pcolor(data)
+    mesh.update_scalarmappable()
+    assert len(mesh.get_paths()) == 8
+    fig, ax = plt.subplots()
+    data_masked = np.ma.masked_invalid(data)
+    mesh2 = ax.pcolor(data_masked)
+    mesh2.update_scalarmappable()
+    assert len(mesh2.get_paths()) == 8
+
+
 def test_pcolormesh_underflow_error():
     """
     Test that underflow errors don't crop up in pcolormesh.  Probably
