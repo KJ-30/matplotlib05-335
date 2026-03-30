@@ -6692,6 +6692,9 @@ or pandas.DataFrame
         collection._check_exclusionary_keywords(colorizer, vmin=vmin, vmax=vmax)
         collection._scale_norm(norm, vmin, vmax)
 
+        # Set bad values (NaN/masked) to transparent
+        collection.cmap.set_bad(alpha=0.0)
+
         coords = coords.reshape(-1, 2)  # flatten the grid structure; keep x, y
         self._update_pcolor_lims(collection, coords)
         return collection
