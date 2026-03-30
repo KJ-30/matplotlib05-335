@@ -6690,6 +6690,9 @@ or pandas.DataFrame
             coords, array=C, cmap=cmap, norm=norm, colorizer=colorizer,
             alpha=alpha, **kwargs)
         collection._check_exclusionary_keywords(colorizer, vmin=vmin, vmax=vmax)
+        # Ensure that the colormap's bad color is transparent to prevent
+        # color leakage from NaN values to adjacent cells (issue #17323).
+        collection.cmap.set_bad(color='none')
         collection._scale_norm(norm, vmin, vmax)
 
         coords = coords.reshape(-1, 2)  # flatten the grid structure; keep x, y
